@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for Debaleena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Karla:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #100C0D;
+    --bg-deep: #0A0708;
+    --surface: #1C1618;
+    --surface-hi: #251D20;
+    --text: #F1E7E2;
+    --text-soft: #B9A9AC;
+    --text-dim: #7E7276;
+    --rose: #C17E88;
+    --rose-deep: #7D4A54;
+    --rose-glow: rgba(193,126,136,0.35);
+    --gold: #CE9A5C;
+    --lavender: #9784A8;
+    --border: rgba(241,231,226,0.08);
+    --border-hi: rgba(241,231,226,0.16);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0; padding:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Karla', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  ::selection{ background: var(--rose-deep); color: var(--text); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  .bg-drift{
+    position: fixed; inset: 0; z-index: -1;
+    background:
+      radial-gradient(650px circle at 15% 15%, rgba(193,126,136,0.14) 0%, transparent 60%),
+      radial-gradient(750px circle at 88% 80%, rgba(151,132,168,0.12) 0%, transparent 55%),
+      radial-gradient(500px circle at 50% 100%, rgba(206,154,92,0.06) 0%, transparent 60%),
+      var(--bg);
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+  @keyframes drift{
+    0%{ background-position: 0% 0%, 0% 0%, 0% 0%; }
+    100%{ background-position: 4% 3%, -3% -4%, 2% -2%; }
+  }
+
+  main{
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 10vh 24px 8vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .eyebrow{
+    font-family: 'Karla', sans-serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--text-soft);
+    opacity: 0.8;
+    margin-bottom: 18px;
+  }
+
+  h1{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.15;
+    margin: 0 0 20px;
+    color: var(--text);
+  }
+
+  .sub{
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-soft);
+    max-width: 440px;
+    margin: 0 0 8vh;
+  }
+
+  .sub .highlight{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  /* ---- hug interaction: press and hold to be embraced ---- */
+  .hug-wrap{
+    position: relative;
+    width: 260px; height: 260px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .hold-ring{
+    position: absolute;
+    width: 210px; height: 210px;
+    transform: rotate(-90deg);
+    pointer-events: none;
+  }
+  .hold-ring circle{
+    fill: none;
+    stroke-width: 2;
+  }
+  .hold-ring-bg{ stroke: var(--border); }
+  .hold-ring-fg{
+    stroke: var(--rose);
+    stroke-linecap: round;
+    stroke-dasharray: 597;
+    stroke-dashoffset: 597;
+  }
+  .hug-wrap.holding .hold-ring-fg{
+    transition: stroke-dashoffset 1.1s linear;
+    stroke-dashoffset: 0;
+  }
+
+  .arm{
+    position: absolute;
+    width: 100px; height: 240px;
+    border: 3px solid var(--rose);
+    opacity: 0;
+    transition: transform 0.9s cubic-bezier(.22,.9,.34,1), opacity 0.6s ease;
+    pointer-events: none;
+  }
+  .arm-left{
+    border-right: none;
+    border-radius: 200px 0 0 200px;
+    left: -10px;
+    transform: translateX(-70px) rotate(-8deg);
+  }
+  .arm-right{
+    border-left: none;
+    border-radius: 0 200px 200px 0;
+    right: -10px;
+    transform: translateX(70px) rotate(8deg);
+  }
+  .hug-wrap.holding .arm{
+    opacity: 0.55;
+  }
+  .hug-wrap.holding .arm-left{
+    transform: translateX(-14px) rotate(-2deg);
+  }
+  .hug-wrap.holding .arm-right{
+    transform: translateX(14px) rotate(2deg);
+  }
+  .hug-wrap.complete .arm{
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .ring{
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--rose);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ring.animate{
+    animation: expand 1.8s cubic-bezier(.22,.7,.4,1) forwards;
+  }
+  @keyframes expand{
+    0%{ width: 100px; height: 100px; opacity: 0.5; }
+    100%{ width: 440px; height: 440px; opacity: 0; }
+  }
+
+  .hug-btn{
+    position: relative;
+    width: 176px; height: 176px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: radial-gradient(circle at 35% 30%, #3A2A2E 0%, var(--rose-deep) 55%, #4A2E35 100%);
+    box-shadow: 0 0 0 1px var(--border-hi), 0 20px 50px -18px rgba(0,0,0,0.7), inset 0 0 30px rgba(193,126,136,0.08);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--text);
+    letter-spacing: 0.01em;
+    transition: transform 0.3s cubic-bezier(.22,.9,.34,1), box-shadow 0.3s ease;
+    animation: breathe 4.5s ease-in-out infinite;
+    -webkit-user-select: none; user-select: none;
+  }
+  .hug-btn:hover{
+    box-shadow: 0 0 0 1px var(--border-hi), 0 0 40px var(--rose-glow), 0 20px 50px -18px rgba(0,0,0,0.7);
+  }
+  .hug-wrap.holding .hug-btn{
+    transform: scale(0.9);
+    box-shadow: 0 0 0 1px var(--rose), 0 0 60px var(--rose-glow), 0 20px 50px -18px rgba(0,0,0,0.7);
+    animation: none;
+  }
+  .hug-wrap.complete .hug-btn{
+    transform: scale(1.06);
+    transition: transform 0.4s cubic-bezier(.34,1.6,.64,1);
+  }
+  @keyframes breathe{
+    0%, 100%{ transform: scale(1); }
+    50%{ transform: scale(1.035); }
+  }
+
+  .warm-overlay{
+    position: fixed; inset: 0;
+    background: radial-gradient(circle at 50% 55%, var(--rose-glow) 0%, transparent 65%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+    z-index: -1;
+  }
+  .warm-overlay.show{ opacity: 1; }
+
+  .hug-counter{
+    font-size: 12px;
+    color: var(--text-dim);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    margin-bottom: 20px;
+    letter-spacing: 0.03em;
+  }
+  .hug-counter.show{ opacity: 0.8; }
+
+  .message-box{
+    min-height: 90px;
+    max-width: 420px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .message{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--text-soft);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .message.show{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .tap-hint{
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 6px;
+    letter-spacing: 0.02em;
+    margin-bottom: 10vh;
+  }
+
+  .section-label{
+    font-family: 'Karla', sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--text-soft);
+    opacity: 0.8;
+    margin-bottom: 28px;
+  }
+
+  .menu{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 440px;
+    margin-bottom: 8vh;
+  }
+
+  .card{
+    position: relative;
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 22px 16px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    transition: transform 0.35s cubic-bezier(.22,1,.36,1), border-color 0.3s ease;
+    perspective: 800px;
+  }
+  .card:hover{
+    transform: translateY(-4px);
+    border-color: var(--border-hi);
+  }
+  .card.flipped .card-front{ opacity: 0; transform: rotateY(90deg); }
+  .card.flipped .card-back{ opacity: 1; transform: rotateY(0deg); }
+
+  .card-inner{ position: relative; min-height: 92px; }
+  .card-front, .card-back{
+    transition: opacity 0.3s ease, transform 0.4s ease;
+  }
+  .card-front{
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .card-back{
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transform: rotateY(-90deg);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--text-soft);
+    padding: 0 4px;
+  }
+
+  .card-emoji{ font-size: 26px; filter: saturate(0.8) brightness(0.95); }
+  .card-label{
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .memory-card{
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 26px 24px;
+    margin-bottom: 8vh;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+  .memory-card:hover{
+    border-color: var(--border-hi);
+    transform: translateY(-2px);
+  }
+  .memory-front{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.3s ease, max-height 0.3s ease;
+    overflow: hidden;
+  }
+  .memory-card.open .memory-front{
+    opacity: 0;
+    max-height: 0;
+    margin: 0;
+  }
+  .memory-text{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16.5px;
+    line-height: 1.65;
+    color: var(--text-soft);
+    margin: 0;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, opacity 0.5s ease;
+  }
+  .memory-card.open .memory-text{
+    max-height: 300px;
+    opacity: 1;
+  }
+
+  .mood-row{
+    display: flex;
+    gap: 14px;
+    margin-bottom: 4vh;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .mood-btn{
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-family: 'Karla', sans-serif;
+    font-size: 14px;
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .mood-btn:hover{
+    border-color: var(--rose);
+    color: var(--text);
+    transform: translateY(-2px);
+  }
+  .mood-btn.active{
+    background: var(--rose-deep);
+    color: var(--text);
+    border-color: var(--rose);
+  }
+
+  .mood-response{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--text-soft);
+    max-width: 420px;
+    min-height: 30px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    margin-bottom: 8vh;
+  }
+  .mood-response.show{ opacity: 1; transform: translateY(0); }
+
+  footer{
+    margin-top: 4vh;
+    font-size: 13px;
+    color: var(--text-dim);
+    letter-spacing: 0.03em;
+  }
+
+  .heart{
+    position: fixed;
+    bottom: -20px;
+    font-size: 18px;
+    color: var(--rose);
+    opacity: 0.9;
+    pointer-events: none;
+    animation: float-up 3.2s ease-out forwards;
+    z-index: 5;
+  }
+  @keyframes float-up{
+    0%{ transform: translateY(0) translateX(0) scale(0.8) rotate(0deg); opacity: 0.95; }
+    100%{ transform: translateY(-70vh) translateX(var(--drift, 20px)) scale(1.1) rotate(20deg); opacity: 0; }
+  }
+
+  .cursor-heart{
+    position: fixed;
+    pointer-events: none;
+    font-size: 13px;
+    z-index: 999;
+    opacity: 0.7;
+    animation: cursor-fade 0.9s ease-out forwards;
+  }
+  @keyframes cursor-fade{
+    0%{ opacity: 0.7; transform: translateY(0) scale(1); }
+    100%{ opacity: 0; transform: translateY(-24px) scale(0.6); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-drift"></div>
+<div class="warm-overlay" id="warmOverlay"></div>
+
+<main>
+  <div class="eyebrow">a little something for Debaleena</div>
+  <h1>Take it slow today, Debu,<br>I've got you.</h1>
+  <p class="sub">
+    No pressure to do anything today. Matcha, your softest blanket, and however
+    much rest you need — <span class="highlight">all of it's allowed.</span>
+    I'm only a message away.
+  </p>
+
+  <div class="hug-wrap" id="hugWrap">
+    <svg class="hold-ring" viewBox="0 0 210 210">
+      <circle class="hold-ring-bg" cx="105" cy="105" r="95"></circle>
+      <circle class="hold-ring-fg" id="holdRingFg" cx="105" cy="105" r="95"></circle>
+    </svg>
+    <div class="arm arm-left"></div>
+    <div class="arm arm-right"></div>
+    <div class="ring" id="ring1"></div>
+    <div class="ring" id="ring2"></div>
+    <button class="hug-btn" id="hugBtn">press and<br>hold</button>
+  </div>
+  <div class="hug-counter" id="hugCounter"></div>
+
+  <div class="message-box">
+    <p class="message" id="message"></p>
+  </div>
+  <div class="tap-hint">hold the circle for a moment — let it wrap around you</div>
+
+  <div class="section-label">pick your comfort</div>
+  <div class="menu" id="menu">
+    <div class="card" data-back="A proper matcha, whisked just how you like it at your favorite cafe spot. Extra warm.">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-emoji">🍵</div>
+          <div class="card-label">Matcha</div>
+        </div>
+        <div class="card-back"></div>
+      </div>
+    </div>
+    <div class="card" data-back="Blanket fort, dim lights, phone on do-not-disturb. Fully authorized.">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-emoji">🛋️</div>
+          <div class="card-label">Blanket fort</div>
+        </div>
+        <div class="card-back"></div>
+      </div>
+    </div>
+    <div class="card" data-back="A playlist of your comfort songs, on loop for as long as you need.">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-emoji">🎧</div>
+          <div class="card-label">Playlist</div>
+        </div>
+        <div class="card-back"></div>
+      </div>
+    </div>
+    <div class="card" data-back="Say the word and I'm there — snacks, hot water bag, and company included.">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-emoji">🫂</div>
+          <div class="card-label">Cuddles</div>
+        </div>
+        <div class="card-back"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">a memory, just for us</div>
+  <div class="memory-card" id="memoryCard">
+    <div class="memory-front" id="memoryFront">
+      <div class="card-emoji">🐾</div>
+      <div class="card-label">tap for a throwback</div>
+    </div>
+    <p class="memory-text" id="memoryText">
+      Remember Queens? We're mid-conversation, pita bread just landed on the
+      table, and that taproom dog casually strolls up and steals it right off
+      our plate like it had a reservation too. You laughed so hard you nearly
+      lost the next piece. Still one of my favorite dates — proof the good
+      ones survive a little chaos.
+    </p>
+  </div>
+
+  <div class="section-label">how's today treating you?</div>
+  <div class="mood-row" id="moodRow">
+    <button class="mood-btn" data-mood="rough">a bit rough</button>
+    <button class="mood-btn" data-mood="okay">hanging in there</button>
+    <button class="mood-btn" data-mood="good">actually okay</button>
+  </div>
+  <p class="mood-response" id="moodResponse"></p>
+
+  <footer>made with care, just for you, Debaleena 🤍</footer>
+</main>
+
+<script>
+  const messages = [
+    "Sending you the warmest, longest hug right now, Debu.",
+    "You're allowed to rest today. That's the whole plan.",
+    "I know it's rough today — I'm right here with you.",
+    "Wrap yourself up. I've got the rest covered.",
+    "You don't have to be strong for me. Just be comfortable.",
+    "Whatever today needs, we'll figure it out together.",
+    "This one's a real hug, just typed out in pixels.",
+    "Proud of you for getting through today, Debaleena. One hour at a time."
+  ];
+
+  const moodResponses = {
+    rough: "That's okay. Rough days don't need explaining — just rest. I'm right here.",
+    okay: "Hanging in there counts for a lot. Go easy on yourself the rest of today.",
+    good: "That's genuinely so good to hear. Still — matcha and blanket privileges stand either way."
+  };
+
+  const hugWrap = document.getElementById('hugWrap');
+  const msg = document.getElementById('message');
+  const ring1 = document.getElementById('ring1');
+  const ring2 = document.getElementById('ring2');
+  const counter = document.getElementById('hugCounter');
+  const warmOverlay = document.getElementById('warmOverlay');
+  let lastIndex = -1;
+  let hugCount = 0;
+  let holdTimer = null;
+  let holding = false;
+
+  function pickMessage(){
+    let i = Math.floor(Math.random() * messages.length);
+    while(i === lastIndex && messages.length > 1){
+      i = Math.floor(Math.random() * messages.length);
+    }
+    lastIndex = i;
+    return messages[i];
+  }
+
+  function spawnHeart(){
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = ['🤍','💗','✨'][Math.floor(Math.random()*3)];
+    heart.style.left = (45 + Math.random() * 10) + 'vw';
+    heart.style.setProperty('--drift', (Math.random() * 60 - 30) + 'px');
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3300);
+  }
+
+  function triggerRing(el){
+    el.classList.remove('animate');
+    void el.offsetWidth;
+    el.classList.add('animate');
+  }
+
+  function startHold(){
+    if(holding) return;
+    holding = true;
+    hugWrap.classList.remove('complete');
+    hugWrap.classList.add('holding');
+    warmOverlay.classList.add('show');
+    holdTimer = setTimeout(completeHug, 1100);
+  }
+
+  function cancelHold(){
+    if(!holding) return;
+    holding = false;
+    clearTimeout(holdTimer);
+    hugWrap.classList.remove('holding');
+    warmOverlay.classList.remove('show');
+  }
+
+  function completeHug(){
+    holding = false;
+    hugWrap.classList.remove('holding');
+    hugWrap.classList.add('complete');
+
+    triggerRing(ring1);
+    setTimeout(() => triggerRing(ring2), 180);
+
+    msg.classList.remove('show');
+    setTimeout(() => {
+      msg.textContent = pickMessage();
+      msg.classList.add('show');
+    }, 150);
+
+    hugCount++;
+    counter.textContent = hugCount === 1 ? "that's 1 hug delivered" : `that's ${hugCount} hugs delivered`;
+    counter.classList.add('show');
+
+    for(let i=0; i<4; i++){
+      setTimeout(spawnHeart, i * 150);
+    }
+
+    setTimeout(() => {
+      warmOverlay.classList.remove('show');
+      hugWrap.classList.remove('complete');
+    }, 1400);
+  }
+
+  hugWrap.addEventListener('pointerdown', startHold);
+  hugWrap.addEventListener('pointerup', cancelHold);
+  hugWrap.addEventListener('pointerleave', cancelHold);
+  hugWrap.addEventListener('touchend', cancelHold);
+
+  const memoryCard = document.getElementById('memoryCard');
+  memoryCard.addEventListener('click', () => {
+    memoryCard.classList.toggle('open');
+  });
+
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => {
+      const isFlipped = card.classList.contains('flipped');
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('flipped'));
+      if(!isFlipped){
+        card.querySelector('.card-back').textContent = card.dataset.back;
+        card.classList.add('flipped');
+      }
+    });
+  });
+
+  const moodResponse = document.getElementById('moodResponse');
+  document.querySelectorAll('.mood-btn').forEach(mbtn => {
+    mbtn.addEventListener('click', () => {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+      mbtn.classList.add('active');
+      moodResponse.classList.remove('show');
+      setTimeout(() => {
+        moodResponse.textContent = moodResponses[mbtn.dataset.mood];
+        moodResponse.classList.add('show');
+      }, 150);
+    });
+  });
+
+  let lastTrail = 0;
+  document.addEventListener('mousemove', (e) => {
+    const now = Date.now();
+    if(now - lastTrail < 220) return;
+    lastTrail = now;
+    if(Math.random() > 0.35) return;
+    const h = document.createElement('div');
+    h.className = 'cursor-heart';
+    h.textContent = ['🤍','✨'][Math.floor(Math.random()*2)];
+    h.style.left = e.clientX + 'px';
+    h.style.top = e.clientY + 'px';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 900);
+  });
+</script>
+
+</body>
+</html>
